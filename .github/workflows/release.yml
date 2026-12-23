@@ -1,0 +1,38 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'switchfrog/better-auth-poppy'
+    uses: ./.github/workflows/ci.yml
+  publish:
+    if: github.repository == 'switchfrog/better-auth-poppy'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: npm-package
+      - name: Publish verified tarball
+        run: |
+          tag=latest
+          if [[ "$GITHUB_REF_NAME" == v*-* ]]; then tag=next; fi
+          npm publish "./better-auth-poppy-${GITHUB_REF_NAME#v}.tgz" --tag "$tag" --access public --provenance --ignore-scripts

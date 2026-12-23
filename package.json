@@ -1,0 +1,95 @@
+{
+  "name": "better-auth-poppy",
+  "version": "0.1.0",
+  "description": "Personal Agent Protocol (Poppy) discovery, RFC 9728 metadata and scoped browser sign-in for Better Auth",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "author": "Switchfrog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/switchfrog/better-auth-poppy.git"
+  },
+  "keywords": [
+    "better-auth",
+    "poppy",
+    "personal-agent-protocol",
+    "well-known",
+    "ai-agents",
+    "oauth",
+    "rfc9728",
+    "mcp",
+    "better-auth-plugin",
+    "browser-session"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "typesVersions": {
+    "*": {
+      "discovery": [
+        "./dist/discovery.d.mts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./discovery": {
+      "import": {
+        "types": "./dist/discovery.d.mts",
+        "default": "./dist/discovery.mjs"
+      },
+      "require": {
+        "types": "./dist/discovery.d.cts",
+        "default": "./dist/discovery.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts src/discovery.ts --format esm,cjs --dts --clean",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.spec.ts",
+    "check:package": "npm run build && node scripts/check-package.ts"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@types/node": "26.6.12",
+    "publint": "0.3.25",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2",
+    "better-auth": "1.7.31",
+    "better-call": "1.4.9",
+    "@better-auth/core": "1.7.31",
+    "@better-auth/oauth-provider": "1.7.31",
+    "poppy-conformance": "0.1.0"
+  },
+  "homepage": "https://github.com/switchfrog/better-auth-poppy#readme",
+  "bugs": "https://github.com/switchfrog/better-auth-poppy/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "better-auth": "^1.7.30",
+    "better-call": "~1.4.5"
+  },
+  "dependencies": {
+    "poppy-core": "^0.1.0"
+  }
+}

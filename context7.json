@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "better-auth-poppy",
+  "description": "Serve Poppy 1.0 discovery, RFC 9728 OAuth protected-resource metadata, and scoped browser sign-in for Better Auth.",
+  "excludeFolders": [".github", "scripts", "tests", "dist", "node_modules"],
+  "excludeFiles": ["LICENSE", "package-lock.json", "tsconfig.json"],
+  "rules": [
+    "Run discovery(request) before your router, route /api/auth/* to auth.handler(request), and fall through only when discovery returns undefined.",
+    "When getPoppySession({ headers }) returns signedIn: true, return 403 on a missing userIdFor(scope) instead of falling back to auth.api.getSession().",
+    "verifySession().iss must equal verifyAccessToken().client_id, and verifyAccessToken().sub must match an existing Better Auth user.id."
+  ]
+}
