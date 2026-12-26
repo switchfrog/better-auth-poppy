@@ -74,10 +74,10 @@
     "publint": "0.3.25",
     "tsdown": "0.23.11",
     "typescript": "7.1.2",
-    "better-auth": "1.7.31",
+    "better-auth": "1.7.32",
     "better-call": "1.4.9",
-    "@better-auth/core": "1.7.31",
-    "@better-auth/oauth-provider": "1.7.31",
+    "@better-auth/core": "1.7.32",
+    "@better-auth/oauth-provider": "1.7.32",
     "poppy-conformance": "0.1.0"
   },
   "homepage": "https://github.com/switchfrog/better-auth-poppy#readme",
